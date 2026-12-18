@@ -43,6 +43,7 @@ if (form) {
     document.querySelector("#bmr-value").textContent = Math.round(bmr).toLocaleString("es-MX");
     document.querySelector("#tdee-value").textContent = Math.round(dailyEnergy).toLocaleString("es-MX");
     document.querySelector("#water-value").textContent = waterLiters.toFixed(1);
+    document.querySelector("#next-step-copy").textContent = nextStepFor(activity);
 
     placeholder.hidden = true;
     results.hidden = false;
@@ -60,6 +61,16 @@ function bmiCaption(bmi) {
   if (bmi < 25) return "Dentro del rango de referencia habitual para adultos.";
   if (bmi < 30) return "Por encima del rango de referencia habitual para adultos.";
   return "En un rango alto según referencias habituales para adultos.";
+}
+
+function nextStepFor(activity) {
+  if (activity <= 1.2) {
+    return "Si te resulta adecuado y tu salud lo permite, prueba incorporar pausas breves de movimiento a tu día. Empieza por algo que puedas sostener.";
+  }
+  if (activity >= 1.725) {
+    return "Busca un equilibrio sostenible entre actividad y descanso. Si tienes molestias o dudas sobre tu entrenamiento, consulta con un profesional.";
+  }
+  return "Elige actividades que disfrutes y puedas mantener con regularidad. Esta estimación depende del nivel de actividad que seleccionaste.";
 }
 
 const themeToggle = document.querySelector("#theme-toggle");

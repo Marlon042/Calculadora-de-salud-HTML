@@ -2,6 +2,18 @@
 
 Los cambios importantes de este proyecto se registran aquí.
 
+## [0.3.1] - 2026-12-18
+
+### Cambiado
+
+- Se aumentó el contraste de los bordes de campos y paneles en el tema claro.
+
+## [0.3.0] - 2026-12-18
+
+### Añadido
+
+- Explicaciones breves para cada indicador y una sugerencia general de siguiente paso según el nivel de actividad elegido.
+
 ## [0.2.0] - 2026-12-18
 
 ### Añadido
