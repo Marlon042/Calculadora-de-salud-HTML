@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Explora indicadores generales de bienestar con Brújula, una calculadora de salud privada y fácil de usar.">
+  <title>Brújula — un punto de partida para tu bienestar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Brújula, página principal">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>brújula<span class="brand-period">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <button class="button button-small button-outline theme-toggle" id="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Cambiar tema">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+      </button>
+      <a class="button button-small button-dark" href="calculadora.html">Ir a la calculadora <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-width">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> BIENESTAR, A TU RITMO</p>
+        <h1>Conocerte mejor<br>es un buen <span>comienzo.</span></h1>
+        <p class="hero-description">Una guía sencilla para explorar algunos indicadores de tu salud. Sin juicios, sin complicaciones: solo un punto de partida para conversaciones más informadas.</p>
+        <a class="button button-primary" href="calculadora.html">Explorar mi bienestar <span aria-hidden="true">→</span></a>
+        <p class="privacy-note"><span aria-hidden="true">⌑</span> Tus datos se quedan en tu dispositivo.</p>
+      </div>
+      <div class="hero-art" aria-label="Ilustración decorativa de una brújula y formas orgánicas" role="img">
+        <div class="art-sun"></div>
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-center"><span class="compass-north">N</span><span class="compass-needle"></span><span class="compass-south">S</span></div>
+        <div class="art-tag tag-top">un paso a la vez</div>
+        <div class="art-tag tag-bottom"><span class="tag-spark">✳</span> Tu bienestar, en perspectiva</div>
+      </div>
+    </section>
+
+    <section class="metrics-section" id="como-funciona">
+      <div class="page-width">
+        <div class="section-heading">
+          <p class="eyebrow">UNA MIRADA MÁS AMPLIA</p>
+          <h2>Pequeños datos.<br><span>Mejor contexto.</span></h2>
+          <p>Con unos pocos datos, obtendrás estimaciones generales que pueden ayudarte a entender mejor tu punto de partida.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon icon-lime" aria-hidden="true">↗</span>
+            <p class="feature-index">01 / COMPOSICIÓN</p>
+            <h3>Índice de masa corporal</h3>
+            <p>Una relación entre peso y estatura, acompañada por contexto para interpretar el número.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon icon-peach" aria-hidden="true">◌</span>
+            <p class="feature-index">02 / ENERGÍA</p>
+            <h3>Gasto energético</h3>
+            <p>Estimaciones de metabolismo basal y gasto diario según tu actividad habitual.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon icon-blue" aria-hidden="true">≈</span>
+            <p class="feature-index">03 / HIDRATACIÓN</p>
+            <h3>Referencia de agua</h3>
+            <p>Una referencia general, no una meta individual ni un sustituto de consejo profesional.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing page-width">
+      <div>
+        <p class="eyebrow">TU PUNTO DE PARTIDA</p>
+        <h2>La salud no es una cifra.<br><span>Pero puede empezar con una.</span></h2>
+      </div>
+      <a class="button button-dark" href="calculadora.html">Calcular mis indicadores <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer page-width">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span>brújula<span class="brand-period">.</span></span></a>
+    <p>Orientación general, con cuidado y perspectiva.</p>
+    <a href="calculadora.html">Abrir calculadora <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

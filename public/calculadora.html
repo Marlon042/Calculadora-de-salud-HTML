@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Calcula estimaciones generales de IMC, metabolismo basal, gasto energético y agua con Brújula.">
+  <title>Tu resumen — Brújula</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="calculator-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Volver a la página principal de Brújula">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>brújula<span class="brand-period">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="button button-small button-outline theme-toggle" id="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Cambiar tema">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+      </button>
+      <a class="button button-small button-outline" href="index.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+    </nav>
+  </header>
+
+  <main class="calculator-layout page-width">
+    <section class="form-panel">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> TU PUNTO DE PARTIDA</p>
+      <h1>Un poco de contexto<span>.</span></h1>
+      <p class="form-intro">Completa estos datos para ver algunas estimaciones generales. No guardamos ni enviamos tu información.</p>
+
+      <form id="health-form">
+        <div class="field">
+          <label for="name">¿Cómo te llamamos? <span class="optional">(opcional)</span></label>
+          <input id="name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="Tu nombre">
+        </div>
+        <div class="field">
+          <label for="equation">Ecuación para la estimación energética</label>
+          <select id="equation" name="equation" required>
+            <option value="female">Femenina</option>
+            <option value="male">Masculina</option>
+          </select>
+          <span class="field-hint">Se usa únicamente en la fórmula de metabolismo basal.</span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="age">Edad</label>
+            <div class="input-unit"><input id="age" name="age" type="number" min="18" max="100" step="1" placeholder="29" required><span>años</span></div>
+          </div>
+          <div class="field">
+            <label for="weight">Peso</label>
+            <div class="input-unit"><input id="weight" name="weight" type="number" min="30" max="300" step="0.1" placeholder="65" required><span>kg</span></div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="height">Estatura</label>
+            <div class="input-unit"><input id="height" name="height" type="number" min="120" max="230" step="0.1" placeholder="170" required><span>cm</span></div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="activity">Nivel de actividad física</label>
+              <span class="tooltip-anchor">
+                <button class="tooltip-trigger" type="button" aria-label="Ayuda sobre el nivel de actividad física" aria-describedby="activity-tooltip">
+                  <span aria-hidden="true">i</span>
+                </button>
+                <span class="tooltip-content" id="activity-tooltip" role="tooltip">Piensa en una semana típica, no en la más activa. Sedentaria significa poco ejercicio planificado; ligera, 1–3 días; moderada, 3–5; alta, 6–7. Muy alta corresponde a entrenamientos intensos o actividad exigente la mayoría de los días.</span>
+              </span>
+            </div>
+            <select id="activity" name="activity" required>
+              <option value="1.2">Principalmente sedentaria</option>
+              <option value="1.375">Ligera (1–3 días/semana)</option>
+              <option value="1.55">Moderada (3–5 días/semana)</option>
+              <option value="1.725">Alta (6–7 días/semana)</option>
+              <option value="1.9">Muy alta (entrenamiento intenso)</option>
+            </select>
+          </div>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden>Revisa que todos los datos estén dentro de los rangos indicados.</p>
+        <button class="button button-primary submit-button" type="submit">Ver mis estimaciones <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="form-disclaimer">Para personas adultas. Estas estimaciones no son un diagnóstico ni sustituyen la orientación de un profesional de la salud.</p>
+    </section>
+
+    <aside class="results-panel" aria-live="polite" aria-label="Resultados de la calculadora">
+      <div class="results-placeholder" id="results-placeholder">
+        <div class="placeholder-orbit"><span>✳</span></div>
+        <p class="eyebrow">TU RESUMEN APARECERÁ AQUÍ</p>
+        <h2>Primero,<br>tú.</h2>
+        <p>Al completar tus datos verás estimaciones explicadas con un poco más de contexto.</p>
+        <div class="placeholder-note"><span aria-hidden="true">⌑</span> Privado por diseño. Los datos no salen de este navegador.</div>
+      </div>
+      <div class="results-content" id="results-content" hidden>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> TU RESUMEN</p>
+        <h2 id="results-title">Tus estimaciones<span>.</span></h2>
+        <p class="results-intro">Una referencia general para conocerte mejor; no define tu salud por sí sola.</p>
+        <div class="result-card result-highlight">
+          <div class="result-heading"><span class="result-symbol">↗</span><span>ÍNDICE DE MASA CORPORAL</span></div>
+          <p class="result-value"><span id="bmi-value">—</span><small> kg/m²</small></p>
+          <p class="result-caption" id="bmi-caption">Estimación orientativa.</p>
+        </div>
+        <div class="result-card">
+          <div class="result-heading"><span class="result-symbol">◌</span><span>METABOLISMO BASAL</span></div>
+          <p class="result-value"><span id="bmr-value">—</span><small> kcal/día</small></p>
+          <p class="result-caption">Energía estimada en reposo.</p>
+        </div>
+        <div class="result-card">
+          <div class="result-heading"><span class="result-symbol">↗</span><span>GASTO DIARIO ESTIMADO</span></div>
+          <p class="result-value"><span id="tdee-value">—</span><small> kcal/día</small></p>
+          <p class="result-caption">Estimación según la actividad indicada.</p>
+        </div>
+        <div class="result-card">
+          <div class="result-heading"><span class="result-symbol">≈</span><span>REFERENCIA GENERAL DE AGUA</span></div>
+          <p class="result-value"><span id="water-value">—</span><small> L/día</small></p>
+          <p class="result-caption">Cálculo general por peso; no es una meta individual.</p>
+        </div>
+        <p class="results-caution">El IMC es una medida de cribado que no contempla todos los factores de salud. La hidratación necesaria varía y puede requerir indicaciones médicas particulares.</p>
+        <button class="button button-outline recalculate-button" id="recalculate" type="button">Editar mis datos <span aria-hidden="true">↺</span></button>
+      </div>
+    </aside>
+  </main>
+  <footer class="site-footer page-width calculator-footer">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span>brújula<span class="brand-period">.</span></span></a>
+    <p>Orientación general, con cuidado y perspectiva.</p>
+    <a href="index.html">Volver a inicio <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
